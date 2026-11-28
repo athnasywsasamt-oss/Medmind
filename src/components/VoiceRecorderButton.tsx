@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, Mic, Pause, Play, RotateCcw, Square } from 'lucide-react';
 import { safeFetchJson } from '../utils/safeFetchJson';
+import { apiUrl } from '../utils/api';
 
 interface VoiceRecorderButtonProps {
   onTranscribed: (text: string) => void;
@@ -118,7 +119,7 @@ export const VoiceRecorderButton: React.FC<VoiceRecorderButtonProps> = ({
       return '';
     }
     const cleanMime = (mimeType || 'audio/webm').split(';')[0].trim();
-    const data = await safeFetchJson<{ text?: string }>('/api/audio/transcribe', {
+    const data = await safeFetchJson<{ text?: string }>(apiUrl('/api/audio/transcribe'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/octet-stream',
