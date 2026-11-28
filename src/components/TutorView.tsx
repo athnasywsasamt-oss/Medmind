@@ -36,6 +36,7 @@ import {
 } from '../types';
 import { VoiceRecorderButton } from './VoiceRecorderButton';
 import { safeFetchJson } from '../utils/safeFetchJson';
+import { apiUrl } from '../utils/api';
 
 interface TutorViewProps {
   document: MedicalDocument;
@@ -263,7 +264,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
     let finalExternalNote = '';
 
     try {
-      const streamRes = await fetch('/api/tutor/stream', {
+      const streamRes = await fetch(apiUrl('/api/tutor/stream'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(requestPayload),
@@ -414,7 +415,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
               difficulty: 'foundational' | 'clinical' | 'advanced';
               sourcePages: number[];
             };
-          }>('/api/tutor/ask', {
+          }>(apiUrl('/api/tutor/ask'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(requestPayload),
@@ -532,7 +533,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
       const pagesToUse = scopedPages.length > 0 ? scopedPages : document.pages;
 
       const result = await safeFetchJson<UnderstandingVerificationResult>(
-        '/api/tutor/verify-understanding',
+      apiUrl('/api/tutor/verify-understanding'),
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
