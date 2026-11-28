@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { AudioTrackItem, PlaybackSpeed } from '../types';
 import { safeFetchJson } from '../utils/safeFetchJson';
+import { apiUrl } from '../utils/api';
 
 interface AudioPlayerBarProps {
   tracks: AudioTrackItem[];
@@ -79,7 +80,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
       setIsLoadingAudio(true);
       try {
         const data = await safeFetchJson<{ audioBase64?: string; mimeType?: string }>(
-          '/api/audio/tts',
+          apiUrl('/api/audio/tts'),
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
